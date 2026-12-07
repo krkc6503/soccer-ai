@@ -1725,6 +1725,30 @@ if player != "" and 'row' in locals():
                 gk_df.set_index("能力")
             )
 if page == "選手分析":
+    # ==========================================
+    # 予測市場価値
+    # ==========================================
+
+    predicted_value = _estimate_value(row)
+
+    st.divider()
+    st.subheader("🤖 予測市場価値")
+
+    st.metric(
+        "AI予測市場価値（簡易推定）",
+        _yen_eur(predicted_value)
+    )
+
+    if market > 0:
+        difference = predicted_value - market
+
+        st.metric(
+            "実際の市場価値との差",
+            _yen_eur(abs(difference)),
+            delta="予測の方が高い" if difference > 0 else "予測の方が低い"
+        )
+    else:
+        st.info("Transfermarktに市場価値データがありません。")
 # ==========================================
 # 2選手比較
 # ==========================================
@@ -1842,30 +1866,7 @@ if page == "ランキング":
     chart = top10.set_index("name")["市場価値(M€)"]
 
     st.bar_chart(chart)
-    # ==========================================
-    # 予測市場価値
-    # ==========================================
 
-    predicted_value = _estimate_value(row)
-
-    st.divider()
-    st.subheader("🤖 予測市場価値")
-
-    st.metric(
-        "AI予測市場価値（簡易推定）",
-        _yen_eur(predicted_value)
-    )
-
-    if market > 0:
-        difference = predicted_value - market
-
-        st.metric(
-            "実際の市場価値との差",
-            _yen_eur(abs(difference)),
-            delta="予測の方が高い" if difference > 0 else "予測の方が低い"
-        )
-    else:
-        st.info("Transfermarktに市場価値データがありません。")
 if page == "データ閲覧":
 # ==========================================
 # Transfermarkt 基本情報
