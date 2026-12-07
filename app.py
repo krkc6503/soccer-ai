@@ -118,25 +118,25 @@ def _image_url(row):
         except (TypeError, ValueError):
             pass
 
-    return None
-def _num(value, default=0):
+return None
+
+
+# ==========================================
+# 数値変換
+# ==========================================
+
+def _num(value, default=0.0):
     try:
+        if pd.isna(value):
+            return default
         return float(value)
-    except:
+    except (TypeError, ValueError):
         return default
 
 
-
-
-def _estimate_value(row):
-    ...(value, default=0):
-    try:
-        return float(value)
-    except:
-        return default
-
-
-
+# ==========================================
+# 市場価値の簡易予測
+# ==========================================
 
 def _estimate_value(row):
     ovr = _num(row.get("OVR"), 60)
@@ -148,6 +148,15 @@ def _estimate_value(row):
         age_factor = 1.25
     elif age <= 24:
         age_factor = 1.12
+    elif age <= 28:
+        age_factor = 1.0
+    elif age <= 31:
+        age_factor = 0.72
+    else:
+        age_factor = 0.42
+
+    return int(base * age_factor / 10_000) * 10_000
+
     elif age <= 28:
         age_factor = 1.0
     elif age <= 31:
