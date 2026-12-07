@@ -129,6 +129,16 @@ def _num(value, default=0):
 
 
 def _estimate_value(row):
+    ...(value, default=0):
+    try:
+        return float(value)
+    except:
+        return default
+
+
+
+
+def _estimate_value(row):
     ovr = _num(row.get("OVR"), 60)
     age = _num(row.get("Age"), 27)
 
