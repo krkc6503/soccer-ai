@@ -156,18 +156,12 @@ def _estimate_value(row):
         age_factor = 0.42
 
     return int(base * age_factor / 10_000) * 10_000
-    elif age <= 28:
-        age_factor = 1.0
-    elif age <= 31:
-        age_factor = 0.72
-    else:
-        age_factor = 0.42
 
-    return int(base * age_factor / 10_000) * 10_000
 
 def _clean_players(ea):
     df = ea.copy()
     df.columns = [str(c).strip() for c in df.columns]
+
     missing = [c for c in ["Name", "Team", "OVR", "League"] if c not in df.columns]
     if missing:
         st.error("選手データに必要な列がありません: " + ", ".join(missing))
