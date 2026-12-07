@@ -156,7 +156,6 @@ def _estimate_value(row):
         age_factor = 0.42
 
     return int(base * age_factor / 10_000) * 10_000
-
     elif age <= 28:
         age_factor = 1.0
     elif age <= 31:
