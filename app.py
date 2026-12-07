@@ -119,6 +119,33 @@ def _image_url(row):
             pass
 
     return None
+def _num(value, default=0):
+    try:
+        return float(value)
+    except:
+        return default
+
+
+
+
+def _estimate_value(row):
+    ovr = _num(row.get("OVR"), 60)
+    age = _num(row.get("Age"), 27)
+
+    base = max(150_000, max(40, ovr - 45) ** 3 * 65)
+
+    if age <= 21:
+        age_factor = 1.25
+    elif age <= 24:
+        age_factor = 1.12
+    elif age <= 28:
+        age_factor = 1.0
+    elif age <= 31:
+        age_factor = 0.72
+    else:
+        age_factor = 0.42
+
+    return int(base * age_factor / 10_000) * 10_000
 
 def _clean_players(ea):
     df = ea.copy()
