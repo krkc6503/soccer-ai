@@ -1464,6 +1464,44 @@ if page == "選手分析":
     with c3:
         st.metric("PAS", row["PAS"])
         st.metric("PHY", row["PHY"])
+    # ==========================================
+    # レーダーチャート
+    # ==========================================
+
+    st.subheader("📊 能力値レーダーチャート")
+
+    radar_labels = ["PAC", "SHO", "PAS", "DRI", "DEF", "PHY"]
+    radar_values = [
+        row["PAC"],
+        row["SHO"],
+        row["PAS"],
+        row["DRI"],
+        row["DEF"],
+        row["PHY"]
+    ]
+
+    import plotly.graph_objects as go
+
+    fig = go.Figure()
+
+    fig.add_trace(go.Scatterpolar(
+        r=radar_values + [radar_values[0]],
+        theta=radar_labels + [radar_labels[0]],
+        fill="toself",
+        name=row["Name"]
+    ))
+
+    fig.update_layout(
+        polar=dict(
+            radialaxis=dict(
+                visible=True,
+                range=[0, 100]
+            )
+        ),
+        showlegend=False
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
 # ==========================================
 # 移籍市場シミュレーター
 # ==========================================
