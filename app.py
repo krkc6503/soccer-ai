@@ -1411,28 +1411,29 @@ if page == "選手分析":
 
     import requests
 
-with photo_col:
-    image_url = _image_url(row)
+    with photo_col:
+        image_url = _image_url(row)
 
-    if image_url:
-        try:
-            response = requests.get(
-                image_url,
-                timeout=15
-            )
+        if image_url:
+            try:
+                response = requests.get(
+                    image_url,
+                    timeout=15
+                )
 
-            st.write("画像取得ステータス:", response.status_code)
-            st.write("Content-Type:", response.headers.get("Content-Type"))
+                if (
+                    response.status_code == 200
+                    and "image" in response.headers.get("Content-Type", "")
+                ):
+                    st.image(response.content, width=220)
+                else:
+                    st.warning("画像を取得できませんでした。")
 
-            if response.status_code == 200 and "image" in response.headers.get("Content-Type", ""):
-                st.image(response.content, width=220)
-            else:
-                st.warning("画像を取得できませんでした。")
+            except Exception as e:
+                st.error(f"画像取得エラー: {e}")
+        else:
+            st.warning("画像URLを生成できませんでした。")
 
-        except Exception as e:
-            st.error(f"画像取得エラー: {e}")
-    else:
-        st.warning("画像URLを生成できませんでした。")
     with info_col:
         st.header(f"⭐ {row['Name']}")
         st.metric("OVR", row["OVR"])
@@ -1463,8 +1464,6 @@ with photo_col:
     with c3:
         st.metric("PAS", row["PAS"])
         st.metric("PHY", row["PHY"])
-
-
 # ==========================================
 # 移籍市場シミュレーター
 # ==========================================
