@@ -155,12 +155,6 @@ def _estimate_value(row):
 
     return int(base * age_factor / 10_000) * 10_000
 
-    elif age <= 31:
-        age_factor = 0.72
-    else:
-        age_factor = 0.42
-
-    return int(base * age_factor / 10_000) * 10_000
 
 
 def _clean_players(ea):
