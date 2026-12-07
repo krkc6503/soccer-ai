@@ -94,12 +94,10 @@ def _num(value, default=0.0):
     except (TypeError, ValueError):
         return default
 
-def _estimate_value(row):
-    ovr = _num(row.get("OVR"), 60)
-    age = _num(row.get("Age"), 27)
-    base = max(150_000, max(40, ovr - 45) ** 3 * 65)
-    age_factor = 1.25 if age <= 21 else 1.12 if age <= 24 else 1.0 if age <= 28 else 0.72 if age <= 31 else 0.42
-    return int(base * age_factor / 10_000) * 10_000
+
+# ==========================================
+# 画像URL取得
+# ==========================================
 
 def _image_url(row):
     player_id = row.get("ID")
@@ -120,34 +118,6 @@ def _image_url(row):
 
     return None
 
-
-def _num(value, default=0.0):
-    try:
-        if pd.isna(value):
-            return default
-        return float(value)
-    except (TypeError, ValueError):
-        return default
-
-
-def _estimate_value(row):
-    ovr = _num(row.get("OVR"), 60)
-    age = _num(row.get("Age"), 27)
-
-    base = max(150_000, max(40, ovr - 45) ** 3 * 65)
-
-    if age <= 21:
-        age_factor = 1.25
-    elif age <= 24:
-        age_factor = 1.12
-    elif age <= 28:
-        age_factor = 1.0
-    elif age <= 31:
-        age_factor = 0.72
-    else:
-        age_factor = 0.42
-
-    return int(base * age_factor / 10_000) * 10_000
 
 # ==========================================
 # 数値変換
@@ -178,6 +148,13 @@ def _estimate_value(row):
         age_factor = 1.12
     elif age <= 28:
         age_factor = 1.0
+    elif age <= 31:
+        age_factor = 0.72
+    else:
+        age_factor = 0.42
+
+    return int(base * age_factor / 10_000) * 10_000
+
     elif age <= 31:
         age_factor = 0.72
     else:
